@@ -131,13 +131,26 @@ header { border-bottom: 1px solid var(--faint) }
 .section-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 35px }
 .dishes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px }
 .dish { text-align: left; position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0 }
-.dish img {
+.dish img, .dish .photo-pending {
   width: 100%;
   aspect-ratio: 1.22;
   object-fit: cover;
   border-radius: var(--radius);
   transition: transform .24s;
 }
+.photo-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  background: #f7ecdb;
+  border: 1px dashed #ba8a6c;
+  color: var(--rust);
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel .photo-pending { margin: 24px 68px 0 24px; border-radius: 12px }
 .dish span { margin-top: 18px; font: 400 26px/1.12 var(--title); letter-spacing: -.035em; padding-right: 21px; overflow-wrap: anywhere }
 .dish strong { margin-top: 9px; color: var(--rust); font-size: 17px }
 .dish .icon { position: absolute; right: 0; bottom: 4px }
@@ -279,7 +292,7 @@ dialog::backdrop { background: rgb(8 28 43 / 64%) }
 @media (max-height: 500px) {
   .detail { max-width: 65vh; margin-inline: auto }
 }
-.detail + .inside { padding-top: 22px }
+.detail + .inside, .photo-pending + .inside { padding-top: 22px }
 .mentions { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0 }
 .mentions li { padding: 5px 10px; border-radius: 8px; background: #f0e7d7; font-size: 15px }
 .inside .warning { margin: 18px 0 0; color: #943d23; font-weight: bold }
@@ -355,7 +368,7 @@ dialog::backdrop { background: rgb(8 28 43 / 64%) }
   .section-title h2 { margin-bottom: 24px }
   h2 { font-size: clamp(35px, 8.5vw, 46px) }
   .dishes { gap: 25px 14px }
-  .dish img { border-radius: 12px; aspect-ratio: 1.05 }
+  .dish img, .dish .photo-pending { border-radius: 12px; aspect-ratio: 1.05 }
   .dish span { margin-top: 12px; font-size: 21px; padding: 0; line-height: 1.13 }
   .dish strong { margin-top: 7px; font-size: 16px }
   .story > div:last-child { order: -1; width: 100% }

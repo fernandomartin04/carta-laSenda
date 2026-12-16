@@ -94,6 +94,17 @@ function header() {
     </div></header>`;
 }
 
+function dishPhoto(item, view) {
+  if (!item.photo) return '';
+  if (item.photoPending) {
+    if (view === 'row') return '';
+    return `<small class="photo-pending">${t('Imagen pendiente', 'Photo coming soon', 'Photo à venir')}</small>`;
+  }
+  return view === 'detail'
+    ? `<img class="detail" src="${photo(item.photo)}" alt="">`
+    : `<img loading="lazy" src="${photo(item.photo)}" alt="">`;
+}
+
 function home() {
   const favorites = ['brioche', 'ensaladilla', 'papas', 'chicharron'].map(name =>
     products.find(item => item.photo === name));
@@ -126,7 +137,7 @@ function home() {
         <a class="text-link" href="${urlFor(true)}">${t('Ver carta completa','Full menu','Toute la carte')}${icon('arrow')}</a>
       </div>
       <div class="dishes">${favorites.map(item => `<button class="dish" data-item="${products.indexOf(item)}">
-        <img loading="lazy" src="${photo(item.photo)}" alt="">
+        ${dishPhoto(item, 'favorite')}
         <span>${translate(item.name)}</span><strong>${price(item)}</strong>${icon('arrow')}
       </button>`).join('')}</div>
     </section>
@@ -181,12 +192,12 @@ function dishRow(item) {
     <strong>${price(item)}</strong>`;
   if (!item.notes) return `<div class="row drink">${info}</div>`;
   return `<button type="button" class="row" data-item="${products.indexOf(item)}">
-    ${item.photo ? `<img loading="lazy" src="${photo(item.photo)}" alt="">` : ''}
+    ${dishPhoto(item, 'row')}
     ${info}${icon('more')}</button>`;
 }
 
 function dishDetails(item) {
-  return `${item.photo ? `<img class="detail" src="${photo(item.photo)}" alt="">` : ''}
+  return `${dishPhoto(item, 'detail')}
     <div class="inside">
       <h2 id="modal-title">${translate(item.name)}</h2>
       ${item.description ? `<p>${translate(item.description)}</p>` : ''}

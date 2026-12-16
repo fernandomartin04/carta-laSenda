@@ -72,7 +72,7 @@ const categories = [
       {
         name: ['Brioche de carrillada', 'Pork cheek brioche', 'Brioche à la joue de porc'],
         description: ['Mayonesa trufada y cebolla encurtida', 'Truffle mayonnaise and pickled onion', 'Mayonnaise à la truffe et oignon mariné'],
-        price: 4.70, notes: ['pork', 'sulfites'], check: true, photo: 'brioche'
+        price: 4.70, notes: ['pork', 'sulfites'], check: true, photo: 'brioche', photoPending: true
       }
     ]
   },
