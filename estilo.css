@@ -136,7 +136,6 @@ header { border-bottom: 1px solid var(--faint) }
   aspect-ratio: 1.22;
   object-fit: cover;
   border-radius: var(--radius);
-  filter: saturate(1.06);
   transition: transform .24s;
 }
 .dish span { margin-top: 18px; font: 400 26px/1.12 var(--title); letter-spacing: -.035em; padding-right: 21px; overflow-wrap: anywhere }
@@ -276,7 +275,10 @@ dialog::backdrop { background: rgb(8 28 43 / 64%) }
 .inside h3 { padding-top: 20px; border-top: 1px solid var(--faint); font-size: 17px }
 .inside p { margin-bottom: 20px }
 .amount { color: var(--rust); font-weight: bold; font-size: 18px }
-.detail { display: block; width: 100%; max-height: 36vh; object-fit: cover; object-position: center 38% }
+.detail { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center }
+@media (max-height: 500px) {
+  .detail { max-width: 65vh; margin-inline: auto }
+}
 .detail + .inside { padding-top: 22px }
 .mentions { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0 }
 .mentions li { padding: 5px 10px; border-radius: 8px; background: #f0e7d7; font-size: 15px }
