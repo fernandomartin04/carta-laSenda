@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" fill="#122f47">
+  <defs>
+    <path id="top" d="M22 80a58 58 0 0 1 116 0"/>
+    <path id="bottom" d="M12 80a68 68 0 0 0 136 0"/>
+  </defs>
+  <circle cx="80" cy="80" r="79" fill="#f3c764"/>
+  <g fill="none" stroke="#122f47">
+    <circle cx="80" cy="80" r="74" stroke-width="1.6"/>
+    <circle cx="80" cy="80" r="51"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-weight="bold" font-size="13" letter-spacing="2.6" text-anchor="middle">
+    <text><textPath xlink:href="#top" startOffset="50%">BAR ABACERÍA</textPath></text>
+    <text><textPath xlink:href="#bottom" startOffset="50%">SEVILLA · 2025</textPath></text>
+  </g>
+  <path d="m18 73 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm124 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  <g stroke="#122f47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g id="glass" transform="rotate(12 80 68)">
+      <path d="M45 71q15-4 30 0l-2 34q-13 5-26 0zM46 76q14-3 28 0M47 98q12 4 26 0M51 81v7"/>
+      <path fill="#fff3d4" d="M45 72q-5-7 1-10 2-7 10-5 5-6 12 0 9-1 8 8l-1 7q-14-3-30 0Z"/>
+    </g>
+    <use xlink:href="#glass" transform="translate(160) scale(-1 1)"/>
+    <path d="M80 50v-9m-8 12-6-7m22 7 6-7M77 118h6"/>
+  </g>
+</svg>
