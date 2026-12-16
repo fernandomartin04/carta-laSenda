@@ -19,6 +19,13 @@ const icons = {
   globe: '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   menu: '<path d="M2 6h20M2 12h20M2 18h20"/>',
+  sections: '<path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>',
+  empezar: '<path d="m3 21 4-4m10-10 4-4m-9 9 1-1"/><circle cx="9" cy="15" r="3.5"/><circle cx="15" cy="9" r="3.5"/>',
+  panes: '<path d="M3 13a9 8 0 0 1 18 0v1H3zM3 18h18M6 14l5 4 5-4M9 6l1 3m4-3 1 3"/>',
+  sierra: '<path d="M3 12 16 4q5 2 5 8v7H3zM3 12h18"/><circle cx="9" cy="15.5" r="1"/><path d="M16 16h.1M15 9h.1"/>',
+  vitrina: '<path d="M2 12h20q-1 6-7 7H9q-6-1-7-7Zm3 0a3 3 0 0 1 3-5 4 4 0 0 1 8 0 3 3 0 0 1 3 5M9 20h6"/>',
+  perol: '<path d="M5 11h14v6q0 3-3 3H8q-3 0-3-3zM2 12h3m14 0h3M4 8h16m-10 0V5h4v3"/>',
+  bebidas: '<path d="M5 4h11v15q0 2-2 2H7q-2 0-2-2zM5 8h11m0 1h3a2 2 0 0 1 2 2v3q0 2-2 2h-3M9 12v5m3-5v5"/>',
   close: '<path d="M5 5l14 14m0-14L5 19"/>',
   more: '<path d="m9 5 7 7-7 7"/>',
   talk: '<path d="M21 11.6a9 9 0 0 1-13.2 8L3 21l1.4-4.8A9 9 0 1 1 21 11.6z"/><path d="M8 11.8h.1m3.9 0h.1m3.9 0h.1"/>',
@@ -107,8 +114,8 @@ function home() {
         </div>
       </div>
       <div class="arch">
-        <img class="beer" src="${photo('cortada')}" width="946" height="1144" fetchpriority="high"
-          alt="${t('Una cortada en la terraza de La Senda', 'A small draught beer on the terrace', 'Une bière pression en terrasse')}">
+        <img class="beer" src="${photo('cortada')}" width="836" height="966" fetchpriority="high"
+          alt="${t('Una clienta sonríe con la carta de La Senda en la terraza', 'A guest smiling with the La Senda menu on the terrace', 'Une cliente souriante avec la carte de La Senda en terrasse')}">
         <img class="seal" src="${root}img/sello.svg" alt="">
       </div>
     </section>
@@ -125,7 +132,7 @@ function home() {
     </section>
     <section id="bar"><div class="wrap story">
       <div class="pictures">
-        <img loading="lazy" width="384" height="420" src="${photo('plaza')}" alt="${t('La plaza al mediodía','The square at midday','La place à midi')}">
+        <img loading="lazy" width="946" height="1034" src="${photo('plaza')}" alt="${t('La plaza al mediodía','The square at midday','La place à midi')}">
         <img loading="lazy" width="706" height="728" src="${photo('fachada')}" alt="${t('La fachada al anochecer','La Senda at dusk','La Senda au crépuscule')}">
       </div>
       <div>
@@ -151,13 +158,14 @@ function menu() {
       <h1>${t('La carta', 'Menu', 'La carte')}</h1>
       <p>${hint}</p>
     </div>
-    <div class="jump"><div class="menu-width">
-      ${icon('menu')}
-      <select aria-label="${jump}" id="jump">
-        <option value="">${jump}</option>
-        ${categories.map(group => `<option value="${group.id}">${translate(group.title)}</option>`).join('')}
-      </select>${icon('down')}
-    </div></div>
+    <div class="jump"><details class="menu-width" id="jump">
+      <summary>${icon('sections')}${jump}${icon('down')}</summary>
+      <nav aria-label="${jump}">
+        ${categories.map(group => `<button type="button" data-section="${group.id}">
+          ${icon(group.id)}<span>${translate(group.title)}</span>${icon('more')}
+        </button>`).join('')}
+      </nav>
+    </details></div>
     <div class="menu-width catalog">
       ${categories.map(group => `<section id="${group.id}" tabindex="-1">
         <h2>${translate(group.title)}</h2>
@@ -248,7 +256,51 @@ function render() {
   document.title = (menuPage ? t('Carta', 'Menu', 'Carte') + ' · ' : '') + 'La Senda · Bar Abacería · Sevilla';
   document.body.innerHTML = header() + (menuPage ? menu() : home()) + footer() +
     '<dialog aria-labelledby="modal-title"></dialog>';
+  if (menuPage) setupSectionPicker();
 }
+
+function setupSectionPicker() {
+  const picker = document.getElementById('jump');
+  const list = picker.querySelector('nav');
+  picker.addEventListener('toggle', () => {
+    if (!picker.open) return;
+    if (!list.contains(document.activeElement)) list.scrollTop = 0;
+    if (list.getBoundingClientRect().bottom > window.innerHeight - 12) {
+      picker.parentElement.scrollIntoView({block: 'start'});
+    }
+  });
+  list.addEventListener('click', event => {
+    const option = event.target.closest('[data-section]');
+    if (!option) return;
+    picker.open = false;
+    const section = document.getElementById(option.dataset.section);
+    section.focus({preventScroll: true});
+    section.scrollIntoView();
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    picker.open = true;
+    const options = Array.from(list.children);
+    const index = options.indexOf(event.target);
+    const next = event.key === 'ArrowDown' ? index + 1 : Math.max(0, index) - 1;
+    options.at(next % options.length).focus();
+  });
+}
+
+function closePickerOutside(event) {
+  const picker = document.querySelector('#jump[open]');
+  if (picker && !picker.contains(event.target)) picker.open = false;
+}
+document.addEventListener('click', closePickerOutside);
+document.addEventListener('focusin', closePickerOutside);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const picker = document.querySelector('#jump[open]');
+  if (!picker) return;
+  picker.open = false;
+  picker.querySelector('summary').focus({preventScroll: true});
+});
 
 function openPanel(content) {
   const panel = document.querySelector('dialog');
@@ -285,12 +337,6 @@ document.addEventListener('change', event => {
     render();
     document.getElementById('language').focus({preventScroll: true});
     window.scrollTo(0, at);
-  }
-  if (select.id === 'jump' && select.value) {
-    const section = document.getElementById(select.value);
-    section.focus({preventScroll: true});
-    section.scrollIntoView();
-    select.value = '';
   }
 });
 
